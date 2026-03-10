@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Éclat Rouge | Exquisite Modern Dining</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-red: #991b1b;
+            --deep-red: #7f1d1d;
+            --charcoal: #111827;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+            color: #f3f4f6;
+            scroll-behavior: smooth;
+        }
+        h1, h2, h3, .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        .bg-red-gradient {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--primary-red);
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .menu-item:hover .item-price {
+            color: #ef4444;
+        }
+        .btn-primary {
+            background-color: var(--primary-red);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: var(--deep-red);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(153, 27, 27, 0.4);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 px-6 py-4 flex justify-between items-center bg-black/80 backdrop-blur-md border-b border-white/10">
+        <div class="text-2xl font-serif font-bold tracking-widest text-red-700">
+            L'ÉCLAT <span class="text-white">ROUGE</span>
+        </div>
+        <div class="hidden md:flex space-x-8 uppercase text-xs tracking-widest font-semibold">
+            <a href="#home" class="nav-link">Home</a>
+            <a href="#menu" class="nav-link">Menu</a>
+            <a href="#experience" class="nav-link">Experience</a>
+            <a href="#reservation" class="nav-link text-red-500">Book a Table</a>
+        </div>
+        <button class="md:hidden text-white" id="mobile-menu-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+            </svg>
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="h-screen flex items-center justify-center text-center px-4 bg-red-gradient">
+        <div class="max-w-4xl" data-aos="fade-up">
+            <h2 class="text-red-500 text-sm md:text-base tracking-[0.5em] uppercase mb-4">Paris • London • New York</h2>
+            <h1 class="text-5xl md:text-8xl font-serif mb-8 leading-tight">Artistic Dining <br><span class="italic text-red-700">Perfected.</span></h1>
+            <p class="text-gray-300 text-lg md:text-xl max-w-2xl mx-auto mb-10 font-light leading-relaxed">
+                Experience a symphony of crimson flavors and avant-garde culinary techniques in the heart of the city.
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <a href="#reservation" class="btn-primary px-10 py-4 rounded-full uppercase text-xs tracking-widest font-bold">Reserve Now</a>
+                <a href="#menu" class="border border-white/20 hover:bg-white/10 px-10 py-4 rounded-full uppercase text-xs tracking-widest font-bold transition-all">View Menu</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Philosophy -->
+    <section class="py-24 px-6 bg-neutral-950">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+            <div class="relative">
+                <div class="aspect-[4/5] bg-neutral-900 rounded-lg overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&q=80&w=1000" alt="Chef plating" class="w-full h-full object-cover opacity-80 hover:scale-105 transition-transform duration-700">
+                </div>
+                <div class="absolute -bottom-8 -right-8 bg-red-800 p-8 hidden lg:block">
+                    <p class="font-serif text-2xl italic">"Passion is the <br>primary ingredient."</p>
+                </div>
+            </div>
+            <div>
+                <h3 class="text-red-600 uppercase tracking-widest text-sm mb-4">Our Philosophy</h3>
+                <h2 class="text-4xl md:text-5xl font-serif mb-6 leading-snug">A Masterclass in Sensory Elegance</h2>
+                <p class="text-gray-400 mb-8 leading-loose">
+                    At L'Éclat Rouge, we believe that dining is a visual and emotional performance. Our kitchen focuses on seasonal ingredients highlighted by bold textures and our signature red accents. Every plate is a canvas; every meal, a memory.
+                </p>
+                <ul class="space-y-4 text-sm tracking-wide text-gray-300">
+                    <li class="flex items-center"><span class="w-2 h-2 bg-red-600 rounded-full mr-3"></span> Locally Sourced Organic Produce</li>
+                    <li class="flex items-center"><span class="w-2 h-2 bg-red-600 rounded-full mr-3"></span> Award-Winning Wine Cellar</li>
+                    <li class="flex items-center"><span class="w-2 h-2 bg-red-600 rounded-full mr-3"></span> Private Dining Suites Available</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-24 px-6 bg-black">
+        <div class="max-w-4xl mx-auto text-center mb-16">
+            <h2 class="text-5xl font-serif mb-4 italic">The Red Collection</h2>
+            <p class="text-gray-500 uppercase tracking-widest text-xs">Curated Tastes</p>
+        </div>
+
+        <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-x-16 gap-y-12">
+            <!-- Item 1 -->
+            <div class="menu-item group cursor-pointer">
+                <div class="flex justify-between items-baseline mb-2">
+                    <h3 class="text-xl font-serif group-hover:text-red-500 transition-colors">Beetroot Carpaccio</h3>
+                    <span class="item-price transition-colors">₹ 5300</span>
+                </div>
+                <p class="text-gray-500 text-sm italic">Thinly sliced organic beets, goat cheese mousse, toasted pine nuts, balsamic reduction.</p>
+            </div>
+            <!-- Item 2 -->
+            <div class="menu-item group cursor-pointer">
+                <div class="flex justify-between items-baseline mb-2">
+                    <h3 class="text-xl font-serif group-hover:text-red-500 transition-colors">Scarlet Risotto</h3>
+                    <span class="item-price transition-colors">₹ 4500</span>
+                </div>
+                <p class="text-gray-500 text-sm italic">Arborio rice infused with saffron and red pepper, butter-poached lobster, micro-herbs.</p>
+            </div>
+            <!-- Item 3 -->
+            <div class="menu-item group cursor-pointer">
+                <div class="flex justify-between items-baseline mb-2">
+                    <h3 class="text-xl font-serif group-hover:text-red-500 transition-colors">Wagyu A5 Striploin</h3>
+                    <span class="item-price transition-colors">₹ 12000</span>
+                </div>
+                <p class="text-gray-500 text-sm italic">Truffle potato pavé, red wine demi-glace, charred shallots, smoked salt.</p>
+            </div>
+            <!-- Item 4 -->
+            <div class="menu-item group cursor-pointer">
+                <div class="flex justify-between items-baseline mb-2">
+                    <h3 class="text-xl font-serif group-hover:text-red-500 transition-colors">The Crimson Sphere</h3>
+                    <span class="item-price transition-colors">₹ 2200</span>
+                </div>
+                <p class="text-gray-500 text-sm italic">White chocolate shell, raspberry coulis center, edible gold leaf, hibiscus dust.</p>
+            </div>
+        </div>
+        
+        <div class="text-center mt-16">
+            <button class="text-red-500 border-b border-red-500 pb-1 text-sm uppercase tracking-widest font-bold hover:text-white hover:border-white transition-all">Download Full Menu (PDF)</button>
+        </div>
+    </section>
+
+    <!-- Reservation Form -->
+    <section id="reservation" class="py-24 px-6 bg-neutral-900">
+        <div class="max-w-4xl mx-auto glass-card p-8 md:p-16 rounded-2xl shadow-2xl">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-serif mb-4 text-white">Secure Your Table</h2>
+                <p class="text-gray-400">Join us for an unforgettable evening. Early booking is recommended.</p>
+            </div>
+            
+            <form id="resForm" class="grid md:grid-cols-2 gap-6">
+                <div class="space-y-2">
+                    <label class="text-xs uppercase tracking-widest text-gray-400 font-bold">Full Name</label>
+                    <input type="text" class="w-full bg-black/40 border border-white/10 rounded-lg p-4 focus:border-red-600 outline-none transition-all" placeholder="John Doe" required>
+                </div>
+                <div class="space-y-2">
+                    <label class="text-xs uppercase tracking-widest text-gray-400 font-bold">Email Address</label>
+                    <input type="email" class="w-full bg-black/40 border border-white/10 rounded-lg p-4 focus:border-red-600 outline-none transition-all" placeholder="john@example.com" required>
+                </div>
+                <div class="space-y-2">
+                    <label class="text-xs uppercase tracking-widest text-gray-400 font-bold">Date</label>
+                    <input type="date" class="w-full bg-black/40 border border-white/10 rounded-lg p-4 focus:border-red-600 outline-none transition-all" required>
+                </div>
+                <div class="space-y-2">
+                    <label class="text-xs uppercase tracking-widest text-gray-400 font-bold">Guests</label>
+                    <select class="w-full bg-black/40 border border-white/10 rounded-lg p-4 focus:border-red-600 outline-none transition-all">
+                        <option>2 People</option>
+                        <option>3 People</option>
+                        <option>4 People</option>
+                        <option>5+ People</option>
+                    </select>
+                </div>
+                <div class="md:col-span-2 space-y-2">
+                    <label class="text-xs uppercase tracking-widest text-gray-400 font-bold">Special Requests</label>
+                    <textarea class="w-full bg-black/40 border border-white/10 rounded-lg p-4 h-32 focus:border-red-600 outline-none transition-all" placeholder="Allergies, celebrations, preferred seating..."></textarea>
+                </div>
+                <div class="md:col-span-2 mt-4">
+                    <button type="submit" class="w-full btn-primary py-5 rounded-lg uppercase tracking-widest font-bold text-sm">Confirm Reservation</button>
+                </div>
+            </form>
+            <div id="successMessage" class="hidden mt-8 p-4 bg-green-900/20 border border-green-800 text-green-400 text-center rounded-lg">
+                Your request has been sent. Our Maître D' will contact you shortly.
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-16 px-6 border-t border-white/5">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-4 gap-12">
+            <div class="md:col-span-2">
+                <div class="text-3xl font-serif font-bold tracking-widest text-red-700 mb-6">
+                    L'ÉCLAT <span class="text-white">ROUGE</span>
+                </div>
+                <p class="text-gray-500 max-w-sm mb-6 leading-relaxed">
+                    Elevating the culinary landscape with a passion for red and a dedication to excellence.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-red-500">Instagram</a>
+                    <a href="#" class="text-gray-400 hover:text-red-500">Twitter</a>
+                    <a href="#" class="text-gray-400 hover:text-red-500">Facebook</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-sm font-bold uppercase tracking-widest mb-6 text-red-600">Location</h4>
+                <p class="text-gray-400 text-sm leading-loose">
+                    122 Red Velvet Lane<br>
+                    Upper Manhattan, NY 10023<br>
+                    +1 (212) 555-0198
+                </p>
+            </div>
+            <div>
+                <h4 class="text-sm font-bold uppercase tracking-widest mb-6 text-red-600">Hours</h4>
+                <p class="text-gray-400 text-sm leading-loose">
+                    Mon - Thu: 5pm - 11pm<br>
+                    Fri - Sat: 5pm - 1am<br>
+                    Sunday: Closed
+                </p>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto mt-16 pt-8 border-t border-white/5 text-center text-xs text-gray-600 uppercase tracking-widest">
+            © 2024 L'Éclat Rouge. All Rights Reserved. Designed for elegance.
+        </div>
+    </footer>
+
+    <script>
+        // Reservation Form Handling
+        document.getElementById('resForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            this.style.opacity = '0.5';
+            this.style.pointerEvents = 'none';
+            
+            // Simulating API call
+            setTimeout(() => {
+                this.classList.add('hidden');
+                document.getElementById('successMessage').classList.remove('hidden');
+            }, 1500);
+        });
+
+        // Simple Mobile Menu (Logically)
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        mobileBtn.addEventListener('click', () => {
+            alert('Navigation menu would expand here in a full production environment.');
+        });
+
+        // Smooth reveal on scroll (Simple Implementation)
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'all 0.8s ease-out';
+            observer.observe(section);
+        });
+    </script>
+</body>
+<script>
+  window.watsonAssistantChatOptions = {
+    integrationID: "1abfe6ac-e45c-4e78-870f-6aa9ee19e167", // The ID of this integration.
+    region: "au-syd", // The region your integration is hosted in.
+    serviceInstanceID: "33e7f993-f890-456b-8abc-d2220a57b5be", // The ID of your service instance.
+    onLoad: async (instance) => { await instance.render(); }
+  };
+  setTimeout(function(){
+    const t=document.createElement('script');
+    t.src="https://web-chat.global.assistant.watson.appdomain.cloud/versions/" + (window.watsonAssistantChatOptions.clientVersion || 'latest') + "/WatsonAssistantChatEntry.js";
+    document.head.appendChild(t);
+  });
+</script>
+</html>
